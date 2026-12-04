@@ -1,0 +1,21 @@
+done net 1
+done net 0
+done net 3
+done net 2
+done net 5
+done net 4
+done net 6
+done net 7
+done net 8
+done net 9
+done sim 5
+done trace 5
+done trace 6
+done sim 6
+done sim 7
+done trace 7
+done trace 8
+done sim 8
+done sim 9
+done trace 9
+ALLDONE

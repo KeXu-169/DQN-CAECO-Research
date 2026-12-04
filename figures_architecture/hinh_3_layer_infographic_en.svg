@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="620" viewBox="0 0 1360 620" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1360" height="620" fill="#ffffff"/>
+
+  <!-- ===================== PANEL 1 ===================== -->
+  <g>
+    <rect x="20" y="20" width="410" height="560" rx="14" fill="#ffffff" stroke="#9FB8D9" stroke-width="2"/>
+    <path d="M20,34 a14,14 0 0 1 14,-14 h382 a14,14 0 0 1 14,14 v46 h-410 z" fill="#DCEBFB"/>
+    <text x="225" y="63" font-size="19" font-weight="bold" text-anchor="middle" fill="#1F4E79">Layer 1 — Agricultural Sensing</text>
+
+    <!-- sensor icon: thermometer + leaf -->
+    <g transform="translate(60,100)">
+      <rect x="0" y="0" width="350" height="110" rx="8" fill="#F4F9FF" stroke="#9FB8D9"/>
+      <!-- leaf icon -->
+      <path d="M30,75 C15,55 20,25 55,15 C50,45 45,60 30,75 Z" fill="#6AA84F"/>
+      <line x1="30" y1="75" x2="50" y2="25" stroke="#4C7A2E" stroke-width="2"/>
+      <!-- thermometer icon -->
+      <rect x="75" y="15" width="10" height="45" rx="5" fill="#E06666"/>
+      <circle cx="80" cy="65" r="10" fill="#E06666"/>
+      <text x="150" y="35" font-size="14" font-weight="bold" fill="#1F4E79">ESP32 field node</text>
+      <text x="150" y="55" font-size="12" fill="#444">7-in-1 RS485 soil probe</text>
+      <text x="150" y="72" font-size="12" fill="#444">air temperature / humidity</text>
+      <text x="150" y="89" font-size="12" fill="#444">light intensity sensor</text>
+    </g>
+
+    <g transform="translate(60,225)">
+      <rect x="0" y="0" width="350" height="90" rx="8" fill="#F4F9FF" stroke="#9FB8D9"/>
+      <!-- check-shield icon -->
+      <path d="M40,15 L60,22 L60,45 C60,60 50,68 40,72 C30,68 20,60 20,45 L20,22 Z" fill="#4C7A2E"/>
+      <path d="M30,42 l7,7 l13,-15" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="35" font-size="14" font-weight="bold" fill="#1F4E79">Data quality check</text>
+      <text x="90" y="55" font-size="12" fill="#444">timestamp validation</text>
+      <text x="90" y="72" font-size="12" fill="#444">sensor-range validation</text>
+    </g>
+
+    <g transform="translate(60,330)">
+      <rect x="0" y="0" width="350" height="90" rx="8" fill="#F4F9FF" stroke="#9FB8D9"/>
+      <!-- radio wave icon -->
+      <circle cx="35" cy="50" r="5" fill="#1F4E79"/>
+      <path d="M48,50 a18,18 0 0 1 0,-26" stroke="#1F4E79" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M48,50 a18,18 0 0 0 0,-26" stroke="#1F4E79" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(180 48 37)"/>
+      <path d="M56,50 a30,30 0 0 1 0,-42" stroke="#1F4E79" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <text x="90" y="35" font-size="14" font-weight="bold" fill="#1F4E79">LoRa link</text>
+      <text x="90" y="55" font-size="12" fill="#444">SX1278, 433 MHz</text>
+      <text x="90" y="72" font-size="12" fill="#444">Wi-Fi-independent transmission</text>
+    </g>
+
+    <rect x="60" y="500" width="350" height="62" rx="8" fill="#EAF2FB" stroke="#9FB8D9"/>
+    <text x="80" y="520" font-size="12.5" font-weight="bold" fill="#1F4E79">Key characteristics:</text>
+    <text x="80" y="538" font-size="11.5" fill="#333">✓ Field-level, battery-powered sensing</text>
+    <text x="80" y="553" font-size="11.5" fill="#333">✓ 10-minute sampling interval</text>
+  </g>
+
+  <line x1="432" y1="300" x2="470" y2="300" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- ===================== PANEL 2 ===================== -->
+  <g>
+    <rect x="475" y="20" width="430" height="560" rx="14" fill="#ffffff" stroke="#E3A590" stroke-width="2"/>
+    <path d="M475,34 a14,14 0 0 1 14,-14 h402 a14,14 0 0 1 14,14 v58 h-430 z" fill="#FBE4D9"/>
+    <text x="690" y="58" font-size="19" font-weight="bold" text-anchor="middle" fill="#8C3A1F">Layer 2 — Edge Intelligence</text>
+    <text x="690" y="80" font-size="19" font-weight="bold" text-anchor="middle" fill="#8C3A1F">and Orchestration</text>
+
+    <g transform="translate(505,105)">
+      <rect x="0" y="0" width="370" height="85" rx="8" fill="#FFF6F2" stroke="#E3A590"/>
+      <!-- chip icon -->
+      <rect x="18" y="18" width="48" height="48" rx="4" fill="#B64A2A"/>
+      <rect x="30" y="30" width="24" height="24" fill="#ffffff"/>
+      <line x1="26" y1="10" x2="26" y2="18" stroke="#B64A2A" stroke-width="3"/>
+      <line x1="42" y1="10" x2="42" y2="18" stroke="#B64A2A" stroke-width="3"/>
+      <line x1="58" y1="10" x2="58" y2="18" stroke="#B64A2A" stroke-width="3"/>
+      <line x1="26" y1="66" x2="26" y2="74" stroke="#B64A2A" stroke-width="3"/>
+      <line x1="42" y1="66" x2="42" y2="74" stroke="#B64A2A" stroke-width="3"/>
+      <line x1="58" y1="66" x2="58" y2="74" stroke="#B64A2A" stroke-width="3"/>
+      <text x="90" y="30" font-size="14" font-weight="bold" fill="#8C3A1F">GRU risk classifier</text>
+      <text x="90" y="50" font-size="12" fill="#444">raw sensors to risk level</text>
+      <text x="90" y="67" font-size="12" fill="#444">2 GRU layers, 64 units</text>
+    </g>
+
+    <line x1="690" y1="192" x2="690" y2="212" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>
+
+    <g transform="translate(505,215)">
+      <rect x="0" y="0" width="370" height="95" rx="8" fill="#FFF6F2" stroke="#B64A2A" stroke-width="2"/>
+      <!-- neural net icon -->
+      <circle cx="30" cy="25" r="6" fill="#B64A2A"/>
+      <circle cx="30" cy="48" r="6" fill="#B64A2A"/>
+      <circle cx="30" cy="71" r="6" fill="#B64A2A"/>
+      <circle cx="62" cy="36" r="6" fill="#8C3A1F"/>
+      <circle cx="62" cy="60" r="6" fill="#8C3A1F"/>
+      <line x1="30" y1="25" x2="62" y2="36" stroke="#B64A2A" stroke-width="1.5"/>
+      <line x1="30" y1="25" x2="62" y2="60" stroke="#B64A2A" stroke-width="1.5"/>
+      <line x1="30" y1="48" x2="62" y2="36" stroke="#B64A2A" stroke-width="1.5"/>
+      <line x1="30" y1="48" x2="62" y2="60" stroke="#B64A2A" stroke-width="1.5"/>
+      <line x1="30" y1="71" x2="62" y2="36" stroke="#B64A2A" stroke-width="1.5"/>
+      <line x1="30" y1="71" x2="62" y2="60" stroke="#B64A2A" stroke-width="1.5"/>
+      <text x="90" y="30" font-size="14.5" font-weight="bold" fill="#8C3A1F">DQN-CAECO orchestration policy</text>
+      <text x="90" y="50" font-size="12" fill="#444">7-dimensional state to action</text>
+      <text x="90" y="67" font-size="12" fill="#444">P0 / P1 / P2 / P3</text>
+      <text x="90" y="84" font-size="12" font-style="italic" fill="#8C3A1F">(this paper's contribution)</text>
+    </g>
+
+    <line x1="690" y1="312" x2="690" y2="332" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>
+
+    <g transform="translate(505,335)">
+      <rect x="0" y="0" width="370" height="85" rx="8" fill="#FFF6F2" stroke="#E3A590"/>
+      <!-- shield icon -->
+      <path d="M38,12 L60,20 L60,46 C60,62 50,70 38,76 C26,70 16,62 16,46 L16,20 Z" fill="#D9534F"/>
+      <path d="M27,43 l8,8 l15,-18" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="33" font-size="14" font-weight="bold" fill="#8C3A1F">Safety-constrained execution</text>
+      <text x="90" y="53" font-size="12" fill="#444">Danger → local action (P3)</text>
+      <text x="90" y="70" font-size="12" fill="#444">independent of Cloud availability</text>
+    </g>
+
+    <rect x="505" y="500" width="370" height="62" rx="8" fill="#FBE4D9" stroke="#E3A590"/>
+    <text x="523" y="520" font-size="12.5" font-weight="bold" fill="#8C3A1F">Key characteristics:</text>
+    <text x="523" y="538" font-size="11.5" fill="#333">✓ Runs entirely on Raspberry Pi 5</text>
+    <text x="523" y="553" font-size="11.5" fill="#333">✓ Decides to act locally or invoke Cloud</text>
+  </g>
+
+  <line x1="912" y1="300" x2="950" y2="300" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- ===================== PANEL 3 ===================== -->
+  <g>
+    <rect x="955" y="20" width="380" height="560" rx="14" fill="#ffffff" stroke="#8FC28A" stroke-width="2"/>
+    <path d="M955,34 a14,14 0 0 1 14,-14 h352 a14,14 0 0 1 14,14 v46 h-380 z" fill="#E1F1E0"/>
+    <text x="1145" y="63" font-size="19" font-weight="bold" text-anchor="middle" fill="#2E6B2A">Layer 3 — Cloud Services</text>
+
+    <g transform="translate(985,100)">
+      <rect x="0" y="0" width="320" height="95" rx="8" fill="#F3FAF2" stroke="#8FC28A"/>
+      <!-- cloud icon -->
+      <path d="M20,65 a16,16 0 0 1 2,-31 a22,22 0 0 1 42,-6 a18,18 0 0 1 2,36 z" fill="#2E6B2A"/>
+      <!-- forecast line -->
+      <polyline points="20,78 32,70 44,80 56,64 68,74" fill="none" stroke="#2E6B2A" stroke-width="2.5"/>
+      <text x="90" y="30" font-size="14" font-weight="bold" fill="#2E6B2A">LSTM forecasting service</text>
+      <text x="90" y="50" font-size="12" fill="#444">short-term environmental</text>
+      <text x="90" y="67" font-size="12" fill="#444">risk forecast</text>
+    </g>
+
+    <g transform="translate(985,205)">
+      <rect x="0" y="0" width="320" height="95" rx="8" fill="#F3FAF2" stroke="#8FC28A"/>
+      <!-- AI agent icon: robot head -->
+      <rect x="20" y="18" width="46" height="38" rx="8" fill="#4C9A4C"/>
+      <circle cx="33" cy="36" r="4" fill="#ffffff"/>
+      <circle cx="53" cy="36" r="4" fill="#ffffff"/>
+      <line x1="43" y1="10" x2="43" y2="18" stroke="#4C9A4C" stroke-width="3"/>
+      <circle cx="43" cy="8" r="4" fill="#4C9A4C"/>
+      <text x="90" y="30" font-size="14" font-weight="bold" fill="#2E6B2A">Retrieval-augmented AI agent</text>
+      <text x="90" y="50" font-size="12" fill="#444">explanation generation</text>
+      <text x="90" y="67" font-size="12" fill="#444">actionable recommendation</text>
+    </g>
+
+    <g transform="translate(985,310)">
+      <rect x="0" y="0" width="320" height="95" rx="8" fill="#F3FAF2" stroke="#8FC28A"/>
+      <!-- database icon -->
+      <ellipse cx="40" cy="20" rx="20" ry="7" fill="#2E6B2A"/>
+      <path d="M20,20 v36 a20,7 0 0 0 40,0 v-36" fill="#4C9A4C"/>
+      <ellipse cx="40" cy="56" rx="20" ry="7" fill="#2E6B2A"/>
+      <text x="90" y="30" font-size="14" font-weight="bold" fill="#2E6B2A">Data storage and monitoring</text>
+      <text x="90" y="50" font-size="12" fill="#444">historical records</text>
+      <text x="90" y="67" font-size="12" fill="#444">mobile-application access</text>
+    </g>
+
+    <rect x="985" y="500" width="320" height="62" rx="8" fill="#E1F1E0" stroke="#8FC28A"/>
+    <text x="1003" y="520" font-size="12.5" font-weight="bold" fill="#2E6B2A">Key characteristics:</text>
+    <text x="1003" y="538" font-size="11.5" fill="#333">✓ Invoked only when Layer 2 requests it</text>
+    <text x="1003" y="553" font-size="11.5" fill="#333">✓ Not required for safety-critical actions</text>
+  </g>
+</svg>

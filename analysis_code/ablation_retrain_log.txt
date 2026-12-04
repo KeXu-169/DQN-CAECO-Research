@@ -1,0 +1,47 @@
+=== ablation full seed 0 ===
+done full 0
+=== ablation full seed 1 ===
+done full 1
+=== ablation full seed 2 ===
+done full 2
+=== ablation no0 seed 0 ===
+done no0 0
+=== ablation no0 seed 1 ===
+done no0 1
+=== ablation no0 seed 2 ===
+done no0 2
+=== ablation no1 seed 0 ===
+done no1 0
+=== ablation no1 seed 1 ===
+done no1 1
+=== ablation no1 seed 2 ===
+done no1 2
+=== ablation no2 seed 0 ===
+done no2 0
+=== ablation no2 seed 1 ===
+done no2 1
+=== ablation no2 seed 2 ===
+done no2 2
+=== ablation no3 seed 0 ===
+done no3 0
+=== ablation no3 seed 1 ===
+done no3 1
+=== ablation no3 seed 2 ===
+done no3 2
+=== ablation no4 seed 0 ===
+done no4 0
+=== ablation no4 seed 1 ===
+done no4 1
+=== ablation no4 seed 2 ===
+done no4 2
+=== ablation no5 seed 0 ===
+done no5 0
+=== ablation no5 seed 1 ===
+done no5 1
+=== ablation no5 seed 2 ===
+done no5 2
+=== ablation no6 seed 0 ===
+done no6 0
+=== ablation no6 seed 1 ===
+done no6 1
+=== ablation no6 seed 2 ===

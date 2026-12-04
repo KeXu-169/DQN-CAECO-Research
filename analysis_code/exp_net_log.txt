@@ -1,0 +1,66 @@
+xong good | load 0.2-0.8
+xong moderate | load 0.2-0.8
+xong poor | load 0.2-0.8
+xong unstable | load 0.2-0.8
+xong outage | load 0.2-0.8
+xong mixed | load 0.1-0.4
+xong mixed | load 0.7-0.98
+                                                 reward  reward_sd_seed  calls  failed  ok_calls  latency_s  danger_missed
+                        scenario                                                                                          
+DQN-CAECO network-aware good | load 0.2-0.8      2211.6            80.0   26.6     0.0      26.6      581.6              0
+                        mixed | load 0.1-0.4     1831.7            66.1   28.1     5.9      22.2      566.0              0
+                        mixed | load 0.7-0.98    1771.8            64.0   28.0     5.8      22.2      565.0              0
+                        moderate | load 0.2-0.8  2205.4            80.0   26.5     0.0      26.5      615.7              0
+                        outage | load 0.2-0.8    1868.3            64.7   27.9     5.4      22.5      561.6              0
+                        poor | load 0.2-0.8      2205.2            79.3   26.5     0.0      26.5      621.8              0
+                        unstable | load 0.2-0.8  2195.6            65.1   26.5     0.0      26.5      614.8              0
+DQN network-unaware     good | load 0.2-0.8      2309.1             5.7   26.2     0.0      26.2      527.2              0
+                        mixed | load 0.1-0.4     1755.0            18.5   31.3     9.5      21.8      903.2              0
+                        mixed | load 0.7-0.98    1687.1            17.0   31.3     9.5      21.8      896.9              0
+                        moderate | load 0.2-0.8  2302.6             5.7   26.2     0.0      26.2      559.4              0
+                        outage | load 0.2-0.8    1832.5            13.2   30.7     8.3      22.4      860.9              0
+                        poor | load 0.2-0.8      2301.1             5.8   26.2     0.0      26.2      567.2              0
+                        unstable | load 0.2-0.8  2303.4             6.0   26.2     0.0      26.2      555.0              0
+Tuned rule              good | load 0.2-0.8      2264.7             NaN   26.0     0.0      26.0      550.6              0
+                        mixed | load 0.1-0.4     1783.9             NaN   29.9     8.1      21.7      939.8              0
+                        mixed | load 0.7-0.98    1717.1             NaN   29.9     8.1      21.7      939.8              0
+                        moderate | load 0.2-0.8  2258.0             NaN   26.0     0.0      26.0      583.7              0
+                        outage | load 0.2-0.8    1862.5             NaN   29.3     6.8      22.4      877.3              0
+                        poor | load 0.2-0.8      2256.5             NaN   26.0     0.0      26.0      591.3              0
+                        unstable | load 0.2-0.8  2259.2             NaN   26.0     0.0      26.0      578.1              0
+Rule downgrade weak net good | load 0.2-0.8      2264.7             NaN   26.0     0.0      26.0      550.6              0
+                        mixed | load 0.1-0.4     1420.3             NaN   21.7     0.0      21.7      307.7              0
+                        mixed | load 0.7-0.98    1370.6             NaN   21.7     0.0      21.7      307.7              0
+                        moderate | load 0.2-0.8  2258.0             NaN   26.0     0.0      26.0      583.7              0
+                        outage | load 0.2-0.8    1593.4             NaN   22.4     0.0      22.4      361.3              0
+                        poor | load 0.2-0.8      1089.8             NaN   26.0     0.0      26.0       16.6              0
+                        unstable | load 0.2-0.8  1694.4             NaN   26.0     0.0      26.0      300.9              0
+Rule skip-outage        good | load 0.2-0.8      2264.7             NaN   26.0     0.0      26.0      550.6              0
+                        mixed | load 0.1-0.4     1751.8             NaN   21.7     0.0      21.7      476.9              0
+                        mixed | load 0.7-0.98    1702.1             NaN   21.7     0.0      21.7      476.9              0
+                        moderate | load 0.2-0.8  2258.0             NaN   26.0     0.0      26.0      583.7              0
+                        outage | load 0.2-0.8    1838.6             NaN   22.4     0.0      22.4      487.4              0
+                        poor | load 0.2-0.8      2256.5             NaN   26.0     0.0      26.0      591.3              0
+                        unstable | load 0.2-0.8  2259.2             NaN   26.0     0.0      26.0      578.1              0
+               scenario                      vs     diff   ci_lo    ci_hi     p
+    good | load 0.2-0.8              Tuned rule  -53.064 -63.786  -42.758 0.000
+    good | load 0.2-0.8 Rule downgrade weak net  -53.064 -63.786  -42.758 0.000
+    good | load 0.2-0.8        Rule skip-outage  -53.064 -63.786  -42.758 0.000
+moderate | load 0.2-0.8              Tuned rule  -52.625 -63.553  -42.086 0.000
+moderate | load 0.2-0.8 Rule downgrade weak net  -52.625 -63.553  -42.086 0.000
+moderate | load 0.2-0.8        Rule skip-outage  -52.625 -63.553  -42.086 0.000
+    poor | load 0.2-0.8              Tuned rule  -51.354 -62.643  -40.487 0.000
+    poor | load 0.2-0.8 Rule downgrade weak net 1115.407 935.182 1311.097 0.000
+    poor | load 0.2-0.8        Rule skip-outage  -51.354 -62.643  -40.487 0.000
+unstable | load 0.2-0.8              Tuned rule  -63.559 -75.962  -51.405 0.000
+unstable | load 0.2-0.8 Rule downgrade weak net  501.241 395.822  613.094 0.000
+unstable | load 0.2-0.8        Rule skip-outage  -63.559 -75.962  -51.405 0.000
+  outage | load 0.2-0.8              Tuned rule    5.832 -53.480   59.646 0.514
+  outage | load 0.2-0.8 Rule downgrade weak net  274.847 168.793  384.622 0.000
+  outage | load 0.2-0.8        Rule skip-outage   29.646 -35.247   90.663 0.525
+   mixed | load 0.1-0.4              Tuned rule   47.725 -16.886  113.759 0.286
+   mixed | load 0.1-0.4 Rule downgrade weak net  411.327 300.308  529.165 0.000
+   mixed | load 0.1-0.4        Rule skip-outage   79.825   4.987  157.468 0.308
+  mixed | load 0.7-0.98              Tuned rule   54.677 -10.673  121.452 0.148
+  mixed | load 0.7-0.98 Rule downgrade weak net  401.136 292.648  514.496 0.000
+  mixed | load 0.7-0.98        Rule skip-outage   69.634  -2.242  142.279 0.363

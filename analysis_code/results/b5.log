@@ -1,0 +1,21 @@
+xong N = 1
+xong N = 3
+xong N = 5
+xong N = 10
+xong N = 20
+   N                  policy  calls_per_step  cloud_busy_pct  p95_p2_wait_s  max_p2_wait_s  danger_missed
+ 1.0 DQN-CAECO network-aware            0.11            0.29          23.00           23.0            0.0
+ 1.0              Tuned rule            0.11            0.34          23.00           23.0            0.0
+ 1.0            Always Cloud            1.00            3.83          23.00           23.0            0.0
+ 3.0 DQN-CAECO network-aware            0.46            1.16          46.92           55.2            0.0
+ 3.0              Tuned rule            0.48            1.56          49.68           64.4            0.0
+ 3.0            Always Cloud            2.95           11.29          69.00           69.0            0.0
+ 5.0 DQN-CAECO network-aware            1.09            2.83          46.00           64.4            0.0
+ 5.0              Tuned rule            1.17            4.02          56.12           78.2            0.0
+ 5.0            Always Cloud            4.43           16.98         115.00          115.0            0.0
+10.0 DQN-CAECO network-aware            2.06            5.04          69.00           96.6            0.0
+10.0              Tuned rule            2.27            7.80          82.80          115.0            0.0
+10.0            Always Cloud            9.10           34.88         211.60          230.0            0.0
+20.0 DQN-CAECO network-aware            4.15           10.30         105.80          161.0            0.0
+20.0              Tuned rule            4.48           15.40         128.80          188.6            0.0
+20.0            Always Cloud           18.08           69.31         414.00          437.0            0.0

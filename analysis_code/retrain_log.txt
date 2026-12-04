@@ -1,0 +1,39 @@
+=== trace seed 1 ===
+done trace 1
+=== trace seed 2 ===
+done trace 2
+=== trace seed 3 ===
+done trace 3
+=== trace seed 4 ===
+done trace 4
+=== trace seed 5 ===
+done trace 5
+=== trace seed 6 ===
+done trace 6
+=== trace seed 7 ===
+done trace 7
+=== trace seed 8 ===
+done trace 8
+=== trace seed 9 ===
+done trace 9
+=== net seed 0 ===
+done net 0
+=== net seed 1 ===
+done net 1
+=== net seed 2 ===
+done net 2
+=== net seed 3 ===
+done net 3
+=== net seed 4 ===
+done net 4
+=== net seed 5 ===
+done net 5
+=== net seed 6 ===
+done net 6
+=== net seed 7 ===
+done net 7
+=== net seed 8 ===
+done net 8
+=== net seed 9 ===
+done net 9
+ALL_TRAINING_DONE

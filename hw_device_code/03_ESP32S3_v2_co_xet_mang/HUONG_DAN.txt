@@ -1,0 +1,42 @@
+CHAY LAI ESP32-S3 VOI DQN-CAECO CO XET MANG (mo hinh chinh cua bai bao) -- BAN DA SUA 30/11
+
+DA SUA 2 LOI MOI PHAT HIEN (rieng cho goi ESP32-S3 nay, khac voi loi "ngay 15/07" o Pi 5):
+
+1) file models/dqn_caeco_net_seed0.onnx (ban cu dung de sinh dqn_weights.h nap vao ESP32) la ban
+   EXPORT CU, lech voi model .zip hien dang dung cho MOI so lieu chinh thuc cua bai bao (kiem tra:
+   309/1000 quyet dinh khac nhau tren trang thai ngau nhien).
+2) file trace_steps.npz di kem goi ESP32 nay van la BAN DU LIEU CU (4666 buoc, tap test 944 buoc) --
+   CHUA duoc cap nhat theo ban da sua loi ro ri du lieu (3752 buoc, tap test 931 buoc) dang dung cho
+   toan bo so lieu chinh thuc con lai cua bai bao.
+
+Da lam:
+- Export lai dung tu model .zip hien tai -> models/dqn_caeco_net_seed0_fixed.onnx (khop 1000/1000
+  voi model .zip, 5000/5000 voi phep tinh tay giong code C).
+- export_dqn_header.py: sua de doc initializer THEO TEN (q_net.0/2/4.weight/bias) thay vi vi tri co
+  dinh, vi ban ONNX xuat lai (onnx/opset moi) sap xep initializer khac thu tu ban cu.
+- edge_ai_esp32/dqn_weights.h: DA SINH LAI tu model dung (dqn_weights.h trong goi nay la ban moi,
+  khong can chay lai export_dqn_header.py, nhung co the chay lai de tu kiem tra).
+- esp32_eval_net.py: da sua duong dan sang models/dqn_caeco_net_seed0_fixed.onnx.
+- trace_steps.npz: DA THAY bang ban da sua loi (3752 buoc, tap test 931 buoc) -- da kiem tra
+  trace_env.py + env_net.py doc duoc file moi nay binh thuong, sinh ra 7 doan 144-buoc tren tap test
+  nhu cu (episodes: [0, 144, 288, 432, 576, 720, 864]).
+
+GRU khong doi nen khong can chay lai phan GRU. Chi thay trong so DQN (cung kien truc 7 -> 128 -> 128 -> 4).
+
+CAC BUOC:
+1. Mo edge_ai_esp32/edge_ai_esp32.ino bang Arduino IDE (dqn_weights.h da duoc thay san bang mo hinh moi,
+   dung).
+   Board ESP32S3 Dev Module, USB CDC On Boot = Enabled. Nap code. Dong Serial Monitor.
+2. Tren may tinh (can numpy, onnxruntime, gymnasium, pyserial):
+     python esp32_eval_net.py COM5          (Windows; Linux/Mac: /dev/ttyACM0)
+   Chay 7 doan 1 ngay cua tap test x 2 kich ban mang (hon hop, mat ket noi) x 2 lan, khoang 2000 buoc,
+   vai phut. Day la kich ban MANG MO PHONG (giong het phuong phap A4/A5 trong Manuscript), khong phai
+   "mot ngay that" nen khong bi anh huong boi loi chon-ngay cua Pi 5.
+3. Do bo nho:  python esp32_resources.py COM5   (giong lan truoc, khong doi)
+4. Gui lai toan bo dong in ra man hinh + file esp32_net_result.csv -- quan trong nhat la dong
+   "Hanh dong ESP32-S3 trung ONNX: x/x" (phai la x=steps, tuc 100%, vi code C va ONNX phai tinh giong
+   het nhau) va bang reward/goi Cloud/that bai/cho Cloud cho tung kich ban.
+
+Kiem tra truoc tren may tinh (khong can ESP32): python export_dqn_header.py models/dqn_caeco_net_seed0_fixed.onnx
+  -> phai in ra "trung voi ONNX: 5000/5000"
+Mo hinh: DQN-CAECO co xet mang seed 0 (chon truoc, DA SUA).

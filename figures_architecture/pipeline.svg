@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 1520" width="840" height="1520">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#85929E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <rect width="840" height="1520" fill="#FFFFFF" />
+
+  
+  <rect x="90" y="30" width="300" height="68" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="240" y="69" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">Real measurements: 18,900</text>
+
+  <rect x="450" y="30" width="300" height="68" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="600" y="69" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">Synthetic records: 34,058</text>
+
+  
+  <path d="M 240 98 L 240 120 Q 240 126 246 126 L 414 126 Q 420 126 420 132 L 420 148" fill="none" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 600 98 L 600 120 Q 600 126 594 126 L 426 126 Q 420 126 420 132 L 420 148" fill="none" stroke="#85929E" stroke-width="1.5" />
+
+  
+  <rect x="220" y="152" width="400" height="76" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="185" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">Data cleaning and segmentation</text>
+  <text x="420" y="208" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Total: 52,958 records</text>
+
+  <line x1="420" y1="228" x2="420" y2="262" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="220" y="266" width="400" height="76" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="299" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">GRU temporal windows</text>
+  <text x="420" y="322" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">15 most recent samples / window</text>
+
+  <line x1="420" y1="342" x2="420" y2="376" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="200" y="380" width="440" height="122" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="412" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">Chronological train / validation / test split</text>
+  <text x="420" y="438" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Train: 2,422 steps</text>
+  <text x="420" y="460" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Validation: 399 steps</text>
+  <text x="420" y="482" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Test: 931 steps</text>
+
+  <line x1="420" y1="502" x2="420" y2="536" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="220" y="540" width="400" height="76" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="573" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">GRU risk estimation (ONNX)</text>
+  <text x="420" y="596" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Normal / Warning / Danger</text>
+
+  <line x1="420" y1="616" x2="420" y2="650" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="220" y="654" width="400" height="94" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="686" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">10-minute risk-state trace</text>
+  <text x="420" y="710" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">3,752 valid steps = 2,422 + 399 + 931</text>
+  <text x="420" y="732" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">52 continuous segments</text>
+
+  <line x1="420" y1="748" x2="420" y2="782" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="220" y="786" width="400" height="94" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="818" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">DQN orchestration</text>
+  <text x="420" y="842" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Pre-trained models loaded</text>
+  <text x="420" y="864" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">10 seeds (trained 300,000 steps/seed)</text>
+
+  <line x1="420" y1="880" x2="420" y2="914" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="220" y="918" width="400" height="94" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="950" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">Trace-driven evaluation</text>
+  <text x="420" y="974" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">7 test segments × 10 repetitions = 70 episodes</text>
+  <text x="420" y="996" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">DQN-CAECO vs Rule C10 K3 H1</text>
+
+  <line x1="420" y1="1012" x2="420" y2="1046" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="150" y="1050" width="540" height="122" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="420" y="1082" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">Controlled evaluation</text>
+  <text x="420" y="1108" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">A4: Network condition testing (5 network levels)</text>
+  <text x="420" y="1130" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">A5: Edge resource-load testing (4 load levels)</text>
+  <text x="420" y="1152" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">A6: Statistical evaluation</text>
+
+  
+  <path d="M 420 1172 L 420 1196 Q 420 1202 414 1202 L 236 1202 Q 230 1202 230 1208 L 230 1226" fill="none" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 420 1196 Q 420 1202 426 1202 L 604 1202 Q 610 1202 610 1208 L 610 1226" fill="none" stroke="#85929E" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="65" y="1230" width="330" height="250" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="230" y="1264" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">RASPBERRY PI 5</text>
+  <text x="230" y="1294" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">144 real cycles (15/07)</text>
+  <text x="230" y="1318" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">54 Cloud calls</text>
+  <text x="230" y="1342" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">41 success</text>
+  <text x="230" y="1366" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">13 failed</text>
+  <text x="230" y="1390" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">29/29 Danger handled (P3)</text>
+  <text x="230" y="1414" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Real Cloud testing</text>
+  <text x="230" y="1438" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">DQN-CAECO vs Rule C10 K3 H1</text>
+
+  <rect x="445" y="1230" width="330" height="250" rx="22" fill="#E7F2FC" stroke="#CADCEB" stroke-width="1.5" />
+  <text x="610" y="1264" fill="#12486B" font-family="sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">ESP32-S3</text>
+  <text x="610" y="1294" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">GRU: 2,000/2,000 ONNX matched</text>
+  <text x="610" y="1318" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">DQN: 3,772/3,772 ONNX matched</text>
+  <text x="610" y="1342" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Pi decisions: 114/114 matched</text>
+  <text x="610" y="1366" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">GRU: 101.5 ms</text>
+  <text x="610" y="1390" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">DQN: 2.83 ms</text>
+  <text x="610" y="1414" fill="#2E5B7A" font-family="sans-serif" font-size="13" text-anchor="middle">Heap: 41.7/377.4 KB (11%)</text>
+</svg>

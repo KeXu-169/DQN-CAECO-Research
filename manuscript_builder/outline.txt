@@ -1,0 +1,480 @@
+0	[Normal]	Risk-Aware Deep Reinforcement Learning for Adaptive Edge–Cloud Orchestration in Smart Agriculture: A Trace-Driven Evaluation
+2	[Normal]	Ngoc-Bich Le, Tan-Loc Le, Tan-Loc Huynh
+5	[Normal]	Abstract:
+8	[Normal]	Keywords: Smart Agriculture; AIoT; Edge–Cloud Orchestration; Deep Reinforcement Learning; Deep Q-Network; Risk-aware Computing; Trace-driven Evaluation.
+11	[Heading 1]	1. Introduction
+12	[Heading 2]	1.1. Background and Motivation
+13	[Normal (Web)]	The integration of the Internet of Things (IoT) and artificial intelligence (AI) has enabled increasingly data-driven approaches to agricultural monitoring and management. Distributed sensing systems 
+14	[Normal (Web)]	In agricultural environments, environmental conditions may change over relatively short periods, making delayed detection and response undesirable. Processing all observations through remote cloud ser
+15	[Normal (Web)]	Edge–Cloud collaboration offers a practical alternative by distributing computational tasks according to their requirements and the current system conditions. Lightweight monitoring and time-critical 
+16	[Normal (Web)]	This issue is particularly important in risk-monitoring applications. A system operating under normal environmental conditions may not require frequent Cloud interactions, whereas a transition to a wa
+17	[Normal (Web)]	Figure 1 illustrates the motivation for the proposed framework by comparing three computing architectures for smart agricultural monitoring. In the cloud-only architecture (Fig. 1a), sensor observatio
+19	[Normal (Web)]	Figure 1. Research motivation and proposed risk-aware Edge–Cloud orchestration framework for smart agriculture. (a) cloud-only architecture, in which agricultural observations are transmitted to the C
+20	[Heading 2]	1.2. Challenges in Risk-aware Edge–Cloud Orchestration
+21	[Normal (Web)]	Adaptive orchestration in smart agriculture involves several interacting challenges. (1) Environmental risk dynamics. Agricultural environments are inherently time-varying, and their monitored conditi
+22	[Normal (Web)]	These challenges indicate that Edge–Cloud orchestration should be formulated as a context-dependent decision problem in which environmental risk and system conditions are considered jointly.
+23	[Heading 2]	1.3. Related Work
+24	[Heading 3]	1.3.1. AIoT Architectures for Smart Agriculture
+25	[Normal (Web)]	Research on smart agriculture has progressively moved from stand-alone sensing and data acquisition toward integrated platforms combining IoT connectivity, AI-based analysis, and distributed computing
+26	[Normal (Web)]	Recent studies have also examined the architectural requirements of cloud–edge–device collaboration in agricultural applications. Yu et al. [1] reviewed the role of collaborative computing in environm
+27	[Normal (Web)]	Although these studies establish the relevance of distributed computing for agriculture, they primarily provide architectural analyses and application-oriented discussions. They do not, by themselves,
+28	[Heading 3]	1.3.2. Edge–Cloud Task Offloading and Orchestration
+29	[Normal (Web)]	Task allocation and offloading methods can broadly be classified into static, rule-based, and adaptive approaches. Static allocation assigns tasks to a predetermined processing layer, regardless of ch
+30	[Normal (Web)]	Recent studies have increasingly investigated adaptive offloading methods. Li et al. [4], for example, proposed a DQN-based computational offloading algorithm for cloud–edge collaboration in smart agr
+31	[Normal (Web)]	In more general Edge–Cloud environments, Nieto et al. [5] developed a distributed actor–critic approach for dynamic task offloading in the 5G edge–cloud continuum. Their method considers task latency 
+32	[Normal (Web)]	These studies demonstrate the potential of adaptive orchestration, but their decision objectives are mainly expressed in terms of latency, energy consumption, task queues, or resource utilization. Env
+33	[Heading 3]	1.3.3. Reinforcement Learning for Edge–Cloud Computing
+34	[Normal (Web)]	Reinforcement learning (RL) has been widely investigated for task offloading and resource allocation because it can learn decision policies through interactions with changing computing environments. C
+35	[Normal (Web)]	Recent work has explored several RL-based strategies for dynamic Edge computing. Nieto et al. [5] employed an actor–critic method to adapt task execution decisions to variations in network and computi
+36	[Normal (Web)]	Beyond conventional DQN, more advanced approaches have been developed to improve learning stability, decision quality, or multi-objective optimization. For example, Xu et al. [9] investigated risk-ave
+37	[Normal (Web)]	For the present study, DQN is adopted because the orchestration problem is formulated around a discrete set of processing actions. The objective is not to introduce a new RL algorithm, but to investig
+38	[Heading 3]	1.3.4. Risk-aware and Safety-constrained Computing
+39	[Normal (Web)]	Risk-aware computing has attracted increasing attention in systems where average performance alone is insufficient to characterize service quality. In edge computing, reliability, deadline satisfactio
+40	[Normal (Web)]	These studies provide useful foundations for risk-sensitive and reliability-constrained resource management. However, computational reliability and environmental risk are not equivalent. Reliability-a
+41	[Normal (Web)]	For safety-critical operation, local fail-safe execution is particularly important when Cloud connectivity is unavailable or unreliable. In such cases, emergency actions should remain executable at th
+42	[Heading 2]	1.4. Research Gap
+43	[Normal (Web)]	The reviewed literature reveals three related but insufficiently integrated research directions.
+44	[Normal (Web)]	First, rule-based Edge–Cloud orchestration provides straightforward mechanisms for responding to resource or network thresholds. However, fixed rules may not adequately capture the interactions betwee
+45	[Normal (Web)]	Second, RL-based task offloading and resource allocation have demonstrated the ability to learn adaptive policies under dynamic workloads and heterogeneous computing conditions [5–8]. Nevertheless, mo
+46	[Normal (Web)]	Third, risk-aware and reliability-aware computing has introduced risk-sensitive objectives and reliability constraints into edge resource management [9, 10]. However, these studies primarily address c
+47	[Normal (Web)]	Accordingly, an important research gap remains in the development of an orchestration policy that jointly considers environmental risk and computing-system conditions while preserving local execution 
+48	[Normal (Web)]	This study addresses these gaps by developing a risk-aware DQN-based Edge–Cloud orchestration framework for smart agriculture. The framework combines environmental risk information with network qualit
+49	[Heading 2]	1.5. Research Objectives
+50	[Normal (Web)]	The overall objective of this study is to develop and experimentally validate a risk-aware deep reinforcement learning framework for adaptive Edge–Cloud orchestration in smart agriculture. To achieve 
+51	[Normal (Web)]	To develop a risk-aware orchestration model that jointly considers environmental conditions and computing-system status.
+52	[Normal (Web)]	To formulate the orchestration problem as a Markov Decision Process (MDP), defining the system state, action space, and reward function.
+53	[Normal (Web)]	To train a DQN-based policy to select appropriate processing actions according to the current environmental risk, network conditions, and Edge resource availability.
+54	[Normal (Web)]	To evaluate the learned policy under temporally varying environmental observations and dynamic network and Edge resource conditions, using relevant baseline methods and ablation experiments.
+55	[Normal (Web)]	To assess the computational feasibility of the proposed orchestration framework through deployment and performance measurements on Edge hardware.
+56	[Heading 2]	1.6. Main Contributions
+57	[Normal (Web)]	The main contributions of this study are summarized as follows:
+58	[Normal (Web)]	C1. Risk-aware Edge–Cloud orchestration formulation.
+A seven-dimensional system-state representation is developed to jointly capture environmental risk level, risk severity, network quality, CPU utili
+59	[Normal (Web)]	C2. Adaptive DQN-based orchestration policy.
+A DQN-based decision policy is developed to select among four orchestration actions: local Edge processing, Cloud forecasting, Cloud forecasting with AI-ag
+60	[Normal (Web)]	C3. Comprehensive experimental evaluation and Edge validation.
+A trace-driven evaluation framework is established to compare the proposed policy with static and rule-based baselines under temporally v
+61	[Normal (Web)]	The remainder of this paper is organized as follows. Section 2 describes the proposed risk-aware Edge–Cloud orchestration framework and its MDP formulation. Section 3 presents the experimental setup a
+62	[Normal]	1. Yu, P., Teng, F., Zhu, W., Shen, C., Chen, Z., & Song, J. (2025). Cloud–edge–device collaborative computing in smart agriculture: architectures, applications, and future perspectives. Frontiers in 
+63	[Normal]	2. Gong, R., Zhang, H., Li, G., & He, J. (2025). Edge Computing-Enabled Smart Agriculture: Technical Architectures, Practical Evolution, and Bottleneck Breakthroughs. Sensors, 25(17), 5302.
+DOI: 10.33
+64	[Normal]	3. Ahmed, N., & Shakoor, N. (2025). Advancing agriculture through IoT, Big Data, and AI: A review of smart technologies enabling sustainability. Smart Agricultural Technology.
+DOI: 10.1016/j.atech.202
+65	[Normal]	4. Li, F., Li, Y., & Pan, Y. (2024). A computational offloading algorithm for cloud-edge collaboration in smart agriculture. International Journal of Simulation and Process Modelling, 21(2), 121–129.
+
+66	[Normal]	5. Nieto, G., de la Iglesia, I., Lopez-Novoa, U., & Perfecto, C. (2024). Deep Reinforcement Learning techniques for dynamic task offloading in the 5G edge-cloud continuum. Journal of Cloud Computing, 
+67	[Normal]	6. Zhai, L., Lu, Z., Sun, J., & Li, X. (2025). Joint task offloading and computing resource allocation with DQN for task-dependency in Multi-access Edge Computing. Computer Networks, 263, 111222.
+DOI:
+68	[Normal]	7. Qin, Y., Chen, J., Jin, L., Yao, R., & Gong, Z. (2025). Task offloading optimization in mobile edge computing based on a deep reinforcement learning algorithm using density clustering and ensemble 
+69	[Normal]	8. Yang, W., Liu, Z., Liu, X., & Ma, Y. (2024). Deep reinforcement learning-based low-latency task offloading for mobile-edge computing networks. Applied Soft Computing, Article 112164.
+DOI: 10.1016/j
+70	[Normal]	9. Xu, D., Su, X., Wang, H., Tarkoma, S., & Hui, P. (2024). Towards Risk-Averse Edge Computing With Deep Reinforcement Learning. IEEE Transactions on Mobile Computing, 23(6), 7030–7047.
+DOI: 10.1109/T
+71	[Normal]	10. Zhou, J., Hou, X., Zeng, Y., Cong, P., Jiang, W., & Guo, S. (2025). Quality of Experience and Reliability-Aware Task Offloading and Scheduling for Multi-User Mobile-Edge Computing Systems. IEEE Tr
+72	[Normal]	3. Proposed Risk-Aware Edge–Cloud Orchestration Framework
+73	[Normal]	3.1. Overall System Architecture
+74	[Normal]	Mô tả kiến trúc hệ thống.
+75	[Normal]	Ba lớp chức năng:
+76	[Normal]	Layer 1 – Agricultural sensing
+77	[Normal]	ESP32-based sensor node.
+78	[Normal]	Environmental data acquisition.
+79	[Normal]	LoRa communication.
+80	[Normal]	Timestamp and data quality checking.
+81	[Normal]	Layer 2 – Edge intelligence and orchestration
+82	[Normal]	Data preprocessing.
+83	[Normal]	GRU-based risk-state estimation.
+84	[Normal]	Seven-dimensional state construction.
+85	[Normal]	DQN-CAECO decision policy.
+86	[Normal]	Safety rules and local actuation.
+87	[Normal]	Layer 3 – Cloud services
+88	[Normal]	LSTM-based environmental forecasting.
+89	[Normal]	AI Agent-based analysis.
+90	[Normal]	Data storage and monitoring.
+91	[Normal]	Figure 2. Overall architecture of the proposed risk-aware Edge–Cloud orchestration framework
+92	[Normal]	3.2. Agricultural Risk-State Estimation at the Edge
+93	[Normal]	3.2.1. Sensor data and preprocessing
+94	[Normal]	3.2.2. HealthScore-based environmental risk definition
+95	[Normal]	3.2.3. GRU-based risk estimation
+96	[Normal]	Mô hình GRU hiện tại:
+97	[Normal]	Input: 15 time steps × 11 features.
+98	[Normal]	Two GRU layers, 64 units each.
+99	[Normal]	Dropout: 0.3.
+100	[Normal]	Output: 3 risk classes.
+101	[Normal]	Hình sử dụng:
+102	[Normal]	Hình 3.29: HealthScore distribution and label distribution.
+103	[Normal]	Hình 3.30: GRU architecture.
+104	[Normal]	Hình 4.1: GRU evaluation.
+105	[Normal]	Bảng 4.1: GRU evaluation results.
+106	[Normal]	Bổ sung: Đánh giá thêm GRU theo chronological split và kiểm tra tính ổn định của phân loại trên các giai đoạn thời gian khác nhau. Do nhãn được tạo trực tiếp từ HealthScore, cần tránh diễn giải F1 cao
+107	[Normal]	3.3. Markov Decision Process Formulation
+108	[Normal]	3.3.1. Decision-making process
+109	[Normal]	3.3.2. State-space representation
+110	[Normal]	Bảng 3.18 và Bảng B.1. 
+111	[Normal]	Bổ sung mô tả:
+112	[Normal]	Cách tính severity từ xác suất GRU.
+113	[Normal]	Ngưỡng phân loại network quality.
+114	[Normal]	Cách giới hạn các biến chuẩn hóa.
+115	[Normal]	Cách xử lý missing state và sensor errors.
+116	[Normal]	Đặc biệt, cần kiểm tra liệu state vector có đủ thông tin để thỏa mãn giả định Markov. Nếu chưa đủ, cần xem xét bổ sung trạng thái lịch sử phù hợp hoặc giải thích đây là một state representation gần đú
+117	[Normal]	3.3.3. Action-space representation
+118	[Normal]	Giữ 4 hành động hiện có:
+120	[Normal]	Bảng 3.19 
+122	[Normal]	Figure 3. MDP formulation of the proposed DQN orchestration model
+123	[Normal]	Thiết kế hình 3 mới
+124	[Normal]	Thể hiện:
+125	[Normal]	7-dimensional state.
+126	[Normal]	DQN agent.
+127	[Normal]	4 possible actions.
+128	[Normal]	Environment transition.
+129	[Normal]	Reward feedback.
+130	[Normal]	Safety execution layer.
+131	[Normal]	3.4. Reward Function Design
+132	[Normal]	3.4.1. Reward objectives
+133	[Normal]	Nêu rõ thứ tự ưu tiên:
+134	[Normal]	Avoid missed Danger.
+135	[Normal]	Trigger appropriate Cloud services.
+136	[Normal]	Minimize unnecessary Cloud calls.
+137	[Normal]	Reduce duplicate invocations.
+138	[Normal]	Maintain efficient Edge operation.
+139	[Normal]	3.4.2. Existing reward formulation
+140	[Normal]	Sử dụng Bảng B.2 làm cơ sở.
+141	[Normal]	Không nên thay đổi hàm thưởng ngay từ đầu mà không đánh giá tác động. Trước tiên cần kiểm tra lại reward hiện tại, sau đó mới đề xuất điều chỉnh nếu phát hiện sự mất cân bằng giữa các thành phần.
+142	[Normal]	3.4.3. Reward sensitivity and normalization
+143	[Normal]	Bổ sung thí nghiệm:
+144	[Normal]	Baseline reward.
+145	[Normal]	Safety-weight variation.
+146	[Normal]	Cloud-cost penalty variation.
+147	[Normal]	Duplicate-call penalty variation.
+148	[Normal]	Response-delay penalty variation nếu được bổ sung vào mô hình.
+149	[Normal]	Đánh giá sự thay đổi của chính sách và các chỉ số vận hành.
+150	[Normal]	Table 2. Reward components and their operational objectives
+151	[Normal]	Tạo Bảng 3 mới, gồm các cột:
+152	[Normal]	Reward component.
+153	[Normal]	Condition.
+154	[Normal]	Reward/penalty.
+155	[Normal]	Operational interpretation.
+156	[Normal]	Parameter.
+157	[Normal]	3.5. DQN Architecture and Training
+158	[Normal]	3.5.1. Network architecture
+159	[Normal]	3.5.2. Training configuration
+160	[Normal]	Bảng B.3. 
+161	[Normal]	3.5.3. Training and evaluation protocol
+162	[Normal]	Mô tả:
+163	[Normal]	Training environment.
+164	[Normal]	Episode length.
+165	[Normal]	State generation.
+166	[Normal]	Experience replay.
+167	[Normal]	Target network update.
+168	[Normal]	Epsilon-greedy.
+169	[Normal]	Checkpoint selection.
+170	[Normal]	Multiple random seeds.
+171	[Normal]	Phần này cần viết lại và thay đổi so với luận văn: môi trường huấn luyện mới cần dùng trace thực theo thời gian, không tiếp tục chỉ chọn ngẫu nhiên Normal/Warning/Danger độc lập.
+172	[Normal]	3.6. Safety-constrained Execution
+173	[Normal]	3.6.1. Independent safety rules
+174	[Normal]	Mô tả các luật:
+175	[Normal]	Canopy protection.
+176	[Normal]	Automatic protective watering.
+177	[Normal]	Stop watering.
+178	[Normal]	Pump operation limits.
+179	[Normal]	Bảng 3.17.
+180	[Normal]	3.6.2. Emergency handling
+181	[Normal]	Mô tả:
+182	[Normal]	Danger detection.
+183	[Normal]	Immediate local action.
+184	[Normal]	Emergency notification.
+185	[Normal]	Cloud-independent safety execution.
+186	[Normal]	3.6.3. Failure handling
+187	[Normal]	Bổ sung mô tả:
+188	[Normal]	Cloud timeout.
+189	[Normal]	Network unavailable.
+190	[Normal]	Invalid sensor data.
+191	[Normal]	Edge resource overload.
+192	[Normal]	Figure 4. Safety-constrained action execution and failure-handling mechanism
+193	[Normal]	Thiết kế hình 4 mới  cần phân biệt rõ đường xử lý thông thường và đường khẩn cấp.
+194	[Normal]	3.7. Computational Complexity and Edge Deployment
+195	[Normal]	Nội dung:
+196	[Normal]	DQN network size.
+197	[Normal]	Number of model parameters.
+198	[Normal]	Inference time.
+199	[Normal]	RAM and CPU consumption.
+200	[Normal]	ONNX deployment.
+201	[Normal]	Raspberry Pi 5.
+202	[Normal]	ESP32-S3 (nếu xác nhận đầy đủ điều kiện triển khai).
+203	[Normal]	Table 3. DQN model architecture and Edge implementation specifications.
+204	[Normal]	4. Experimental Setup and Evaluation Methodology
+205	[Normal]	4.1. Dataset Description and Trace Preparation
+206	[Normal]	4.1.1. Original agricultural dataset
+207	[Normal]	Trình bày:
+208	[Normal]	53.179 records.
+209	[Normal]	Data collection period.
+210	[Normal]	Sampling interval.
+211	[Normal]	Sensor parameters.
+212	[Normal]	Data cleaning.
+213	[Normal]	Data quality.
+214	[Normal]	Hình sử dụng:
+215	[Normal]	Hình 3.26: Dataset distribution.
+216	[Normal]	Hình 3.27: Sensor correlation.
+217	[Normal]	Hình 3.29: HealthScore and class distribution.
+218	[Normal]	Bảng sử dụng:
+219	[Normal]	Bảng 3.15: Dataset variables.
+220	[Normal]	Bảng 3.16: Risk thresholds.
+221	[Normal]	4.1.2. Chronological dataset partitioning
+222	[Normal]	Đề xuất chia theo thời gian, không chia ngẫu nhiên:
+223	[Normal]	Training set.
+224	[Normal]	Validation set.
+225	[Normal]	Testing set.
+226	[Normal]	Cần ghi chính xác mốc ngày/giờ, số bản ghi và tỷ lệ từng lớp.
+227	[Normal]	Các cửa sổ GRU 15 mẫu và các chuỗi trace phải được tạo sau khi phân chia theo thời gian để tránh rò rỉ giữa các tập.
+228	[Normal]	Đặc biệt, các nhãn trùng timestamp trong dataset cần được xử lý có quy tắc nhất quán. Không nên tự động xem hai bản ghi cùng timestamp là hai thời điểm liên tiếp nếu chưa xác định được thứ tự đo thực 
+229	[Normal]	4.1.3. Trace-driven orchestration environment
+230	[Normal]	Thiết kế trace theo cấu trúc:
+232	[Normal]	Trong đó, Et được lấy từ dữ liệu thực theo thứ tự thời gian.
+233	[Normal]	Các trạng thái mạng và tải tính toán nên được ghi nhận đồng bộ trong các thử nghiệm thực tế. Nếu chưa có, có thể mô phỏng có kiểm soát, nhưng phải phân biệt rõ dữ liệu đo thực và dữ liệu mô phỏng.
+234	[Normal]	Không được gọi toàn bộ dữ liệu là real-world trace nếu CPU, RAM và network được tạo ngẫu nhiên.
+235	[Normal]	4.2. Experimental Scenarios
+236	[Normal]	Group A1
+237	[Normal]	E1 – Baseline orchestration comparison
+238	[Normal]	So sánh Edge-only, Cloud-only, Rule-based, Cooldown-based và DQN-CAECO.
+239	[Normal]	Group A2
+240	[Normal]	E2 – Trace-driven temporal evaluation
+241	[Normal]	Sử dụng chuỗi dữ liệu cảm biến thực theo thời gian.
+242	[Normal]	Group A3
+243	[Normal]	E3 – Dynamic network evaluation
+244	[Normal]	Thay đổi latency, bandwidth, packet loss và Cloud availability.
+245	[Normal]	Group A4
+246	[Normal]	E4 – Dynamic Edge resource evaluation
+247	[Normal]	Thay đổi CPU utilization và RAM utilization.
+248	[Normal]	Group B
+249	[Normal]	E5 – Ablation and sensitivity evaluation
+250	[Normal]	Kiểm tra vai trò các state variables và reward components.
+251	[Normal]	4.3. Baseline Methods
+252	[Normal]	giữ 5 phương pháp:
+253	[Normal]	Điều kiện bắt buộc:
+254	[Normal]	Cùng một chuỗi environmental trace.
+255	[Normal]	Cùng network trace.
+256	[Normal]	Cùng resource trace.
+257	[Normal]	Cùng safety constraints.
+258	[Normal]	Cùng định nghĩa Cloud services.
+259	[Normal]	Cùng tiêu chí đánh giá.
+260	[Normal]	Cooldown-based cần được tối ưu trên validation set trước khi đánh giá trên test set. Không nên lựa chọn mức cooldown tốt nhất sau khi đã xem kết quả test.
+261	[Normal]	4.4. Multiple-seed Evaluation
+262	[Normal]	10 random seeds cho training nếu tài nguyên cho phép.
+263	[Normal]	Cùng tập validation và test.
+264	[Normal]	Không điều chỉnh policy trên test set.
+265	[Normal]	Báo cáo mean ± standard deviation.
+266	[Normal]	Báo cáo 95% confidence interval.
+267	[Normal]	4.5. Dynamic Network Conditions
+268	[Normal]	Các kịch bản thử nghiệm ban đầu:
+269	[Normal]	Cần kiểm tra thêm bandwidth, jitter và thời gian timeout.
+270	[Normal]	4.6. Dynamic Edge Resource Conditions
+271	[Normal]	Đề xuất các mức CPU:
+272	[Normal]	Low load: 20–30%.
+273	[Normal]	Medium load: 40–60%.
+274	[Normal]	High load: 70–85%.
+275	[Normal]	Very high load: 90–95%.
+276	[Normal]	RAM cũng cần tạo các mức tải nền khác nhau.
+277	[Normal]	4.7. Ablation Study
+278	[Normal]	Sử dụng các biến thể sau:
+279	[Normal]	Ngoài ra, có thể thêm các thí nghiệm reward ablation:
+280	[Normal]	Without duplicate-call penalty.
+281	[Normal]	Without Cloud-cost penalty.
+282	[Normal]	Without risk-priority component.
+283	[Normal]	4.8. Evaluation Metrics
+284	[Normal]	4.9. Statistical Analysis
+285	[Normal]	Mean ± SD.
+286	[Normal]	Median and interquartile range.
+287	[Normal]	95% confidence interval.
+288	[Normal]	Paired statistical tests.
+289	[Normal]	Effect size.
+290	[Normal]	5. Results and Discussion
+291	[Normal]	5.1. Dataset Characteristics and Risk-State Distribution
+292	[Normal]	Chứng minh dữ liệu đầu vào có đặc tính phù hợp để đánh giá bài toán điều phối.
+293	[Normal]	Nội dung:
+294	[Normal]	Phân bố các thông số môi trường.
+295	[Normal]	Phân bố HealthScore.
+296	[Normal]	Tỷ lệ Normal, Warning, Danger.
+297	[Normal]	Tần suất chuyển đổi giữa các trạng thái.
+298	[Normal]	Thời gian duy trì liên tục của mỗi trạng thái.
+299	[Normal]	Các giai đoạn xuất hiện Danger.
+300	[Normal]	Hình sử dụng:
+301	[Normal]	Hình 3.26: Dataset distribution.
+302	[Normal]	Hình 3.29: HealthScore and class distribution.
+303	[Normal]	Hình cần bổ sung:
+304	[Normal]	Risk-state timeline.
+305	[Normal]	State transition matrix.
+306	[Normal]	Duration distribution of Normal, Warning and Danger.
+307	[Normal]	Đặc biệt, state transition matrix rất hữu ích để chứng minh dữ liệu thực có tính liên tục theo thời gian, khác với môi trường mô phỏng ngẫu nhiên trong luận văn.
+308	[Normal]	5.2. DQN Training Convergence and Stability
+309	[Normal]	Trả lời RQ1: DQN có học được chính sách điều phối ổn định không?
+310	[Normal]	Nội dung:
+311	[Normal]	Training reward.
+312	[Normal]	Evaluation reward.
+313	[Normal]	Reward convergence.
+314	[Normal]	Variation across random seeds.
+315	[Normal]	Training stability.
+316	[Normal]	Action distribution.
+318	[Normal]	Figure 5. DQN training convergence across multiple random seeds (bổ sung)
+319	[Normal]	Nên thể hiện:
+320	[Normal]	X-axis: Training steps.
+321	[Normal]	Y-axis: Episode reward.
+322	[Normal]	Đường trung bình.
+323	[Normal]	Dải confidence interval.
+324	[Normal]	Table 4. DQN training configuration and convergence statistics (Gồm số bước hội tụ, reward cuối, SD giữa các seeds và thời gian huấn luyện.)
+325	[Normal]	5.3. Comparative Performance of Orchestration Policies
+326	[Normal]	Trả lời RQ1 và RQ2: DQN có tốt hơn các baseline không?
+327	[Normal]	Đây là phần có nhiều dữ liệu định lượng nhất.
+328	[Normal]	Các chỉ số chính:
+329	[Normal]	Cloud invocations per 100 cycles.
+330	[Normal]	Missed-danger rate.
+331	[Normal]	Duplicate invocation rate.
+332	[Normal]	Average and p95 latency.
+333	[Normal]	Cloud service utilization.
+334	[Normal]	Total operational reward.
+335	[Normal]	Figure 6. Comparison of orchestration policies across key performance metrics
+336	[Normal]	thiết kế HÌnh 6 gồm 4 panel:
+337	[Normal]	(a) Cloud invocation rate.
+338	[Normal]	(b) Missed-danger rate.
+339	[Normal]	(c) Duplicate invocation rate.
+340	[Normal]	(d) p95 latency.
+341	[Normal]	Table 5. Overall comparison of orchestration strategies
+342	[Normal]	Cần đặc biệt nhấn mạnh:
+343	[Normal]	DQN phải duy trì safety performance tương đương hoặc tốt hơn baseline.
+344	[Normal]	DQN cần chứng minh lợi ích so với Cooldown-based, không chỉ so với Rule-based ban đầu.
+345	[Normal]	Nếu DQN không tốt hơn ở một số chỉ số, phải giải thích rõ sự đánh đổi.
+346	[Normal]	5.4. Trace-driven Evaluation under Temporal Environmental Variations
+347	[Normal]	Trả lời RQ2: Chính sách có thích nghi với diễn biến môi trường thực không?
+348	[Normal]	Đây là phần quan trọng nhất để chứng minh giá trị của việc sử dụng real agricultural traces.
+349	[Normal]	Nội dung:
+350	[Normal]	Environmental risk changes over time.
+351	[Normal]	DQN action selection over the same timeline.
+352	[Normal]	Cloud invocation events.
+353	[Normal]	Danger detection.
+354	[Normal]	Response to persistent Warning.
+355	[Normal]	Response to sudden Danger.
+356	[Normal]	Figure 7. Temporal evolution of environmental risk and adaptive orchestration decisions
+357	[Normal]	5.5. Performance under Dynamic Network Conditions
+358	[Normal]	Trả lời RQ2: DQN có thực sự thích nghi với điều kiện mạng không?
+359	[Normal]	Phân tích:
+360	[Normal]	Cloud invocation rate under different latency.
+361	[Normal]	Decision policy under packet loss.
+362	[Normal]	Cloud timeout rate.
+363	[Normal]	Emergency response when Cloud is unavailable.
+364	[Normal]	p95/p99 response time.
+365	[Normal]	Figure 8. Orchestration performance under different network conditions
+366	[Normal]	Đề xuất:
+367	[Normal]	(a) Cloud invocation rate.
+368	[Normal]	(b) p95 end-to-end latency.
+369	[Normal]	(c) Missed-danger rate.
+370	[Normal]	(d) Successful Cloud execution rate.
+371	[Normal]	Table 6. Performance under dynamic network scenarios
+372	[Normal]	Các hàng là N1–N5; các cột là 5 phương pháp điều phối.
+373	[Normal]	5.6. Performance under Dynamic Edge Resource Conditions
+374	[Normal]	Trả lời RQ1 và RQ2: DQN có sử dụng thông tin tài nguyên Edge hiệu quả không?
+375	[Normal]	Nội dung:
+376	[Normal]	CPU load.
+377	[Normal]	RAM load.
+378	[Normal]	Policy action distribution.
+379	[Normal]	Local processing latency.
+380	[Normal]	Cloud offloading frequency.
+381	[Normal]	Resource overhead of DQN.
+382	[Normal]	Figure 9. Resource-aware orchestration under varying Edge workloads
+383	[Normal]	Có thể gồm:
+384	[Normal]	(a) CPU utilization.
+385	[Normal]	(b) RAM utilization.
+386	[Normal]	(c) Cloud invocation rate.
+387	[Normal]	(d) p95 latency.
+388	[Normal]	Table 7. Edge resource utilization under different workloads
+389	[Normal]	Cần so sánh cả tài nguyên do ứng dụng và bộ điều phối tiêu thụ, tránh chỉ báo cáo CPU tổng thể.
+390	[Normal]	5.7. Ablation Study and Sensitivity Analysis
+391	[Normal]	Trả lời RQ3: Những thành phần nào thực sự đóng góp vào hiệu quả DQN?
+392	[Normal]	5.7.1. State ablation
+393	[Normal]	So sánh:
+394	[Normal]	Full DQN.
+395	[Normal]	Without network state.
+396	[Normal]	Without CPU/RAM.
+397	[Normal]	Without Cloud-call history.
+398	[Normal]	Without consecutive-warning count.
+399	[Normal]	Without risk severity.
+400	[Normal]	Figure 10. Ablation study of DQN state components
+401	[Normal]	Biểu đồ cột hoặc dot plot thể hiện:
+402	[Normal]	Cloud invocation rate.
+403	[Normal]	Missed-danger rate.
+404	[Normal]	Reward.
+405	[Normal]	p95 latency.
+406	[Normal]	Table 8. Ablation study results
+407	[Normal]	5.7.2. Reward sensitivity analysis
+408	[Normal]	Thử nghiệm thay đổi:
+409	[Normal]	Safety reward weight.
+410	[Normal]	Cloud invocation penalty.
+411	[Normal]	Duplicate-call penalty.
+412	[Normal]	Các hệ số liên quan khác nếu có.
+413	[Normal]	Figure 11. Sensitivity analysis of reward parameters
+414	[Normal]	dùng biểu đồ thể hiện mối quan hệ giữa hệ số reward và các chỉ số vận hành.
+415	[Normal]	Mục tiêu là tìm ra mức độ ổn định của chính sách, không chỉ tìm bộ hệ số tạo ra kết quả đẹp nhất.
+416	[Normal]	5.8. Multiple-seed Robustness and Statistical Significance
+417	[Normal]	Nội dung:
+418	[Normal]	Variation across training seeds.
+419	[Normal]	Confidence intervals.
+420	[Normal]	Paired comparisons.
+421	[Normal]	Effect sizes.
+422	[Normal]	Statistical significance.
+423	[Normal]	Table 9. Statistical comparison of the proposed policy and baseline methods
+424	[Normal]	báo cáo cả mức cải thiện và độ tin cậy thống kê.
+425	[Normal]	5.9. Real-world Edge Deployment and Implementation Performance
+426	[Normal]	Trả lời RQ4: Chính sách có thể triển khai trên thiết bị thực không?
+427	[Normal]	Sử dụng HÌnh:
+428	[Normal]	Hình 4.6: Bố trí thực nghiệm.
+429	[Normal]	Hình 4.7: Diễn biến môi trường và quyết định DQN.
+430	[Normal]	Bảng 4.5: Edge and LoRa performance.
+431	[Normal]	Bảng 4.6: Orchestration comparison.
+432	[Normal]	Các số liệu hiện có:
+433	[Normal]	GRU inference median: 2 ms.
+434	[Normal]	DQN decision median: 0,24 s.
+435	[Normal]	Full-cycle median: 0,46 s.
+436	[Normal]	Full-cycle p95: 12,3 s.
+437	[Normal]	Danger detection: 12/12.
+438	[Normal]	CPU temperature median: 34,8°C.
+439	[Normal]	Các thực nghiệm mới cần bổ sung:
+440	[Normal]	DQN inference latency.
+441	[Normal]	CPU utilization.
+442	[Normal]	RAM usage.
+443	[Normal]	Energy consumption.
+444	[Normal]	ONNX model size.
+445	[Normal]	Network overhead.
+446	[Normal]	Cloud timeout recovery.
+447	[Normal]	Figure 12. Physical implementation and Edge deployment architecture
+448	[Normal]	Table 10. Hardware deployment performance
+449	[Normal]	đưa ESP32-S3 vào bảng khi có số liệu đo trực tiếp và điều kiện đo tương đương.
+450	[Normal]	5.10. Discussion
+451	[Normal]	5.10.1. Why does risk-aware DQN improve orchestration?
+452	[Normal]	Giải thích chính sách học được mối quan hệ giữa risk, network, resource và Cloud-call history như thế nào.
+453	[Normal]	5.10.2. Trade-off between safety and computational efficiency
+454	[Normal]	Phân tích khi nào phải ưu tiên xử lý khẩn cấp, khi nào có thể giảm Cloud calls.
+455	[Normal]	5.10.3. Benefits over conventional rule-based orchestration
+456	[Normal]	So sánh DQN với baseline mạnh, đặc biệt trong những trạng thái mà các luật cố định không xử lý tốt.
+457	[Normal]	5.10.4. Generalizability and scalability
+458	[Normal]	Thảo luận:
+459	[Normal]	Khả năng áp dụng cho loại cây khác.
+460	[Normal]	Nhiều Node ESP32.
+461	[Normal]	Nhiều Edge devices.
+462	[Normal]	Các ứng dụng AIoT khác.
+463	[Normal]	5.10.5. Limitations
+464	[Normal]	HealthScore là nhãn rủi ro dựa trên ngưỡng, chưa phải ground truth về sinh học cây.
+465	[Normal]	Dữ liệu cảm biến hiện có có phạm vi thời gian hữu hạn.
+466	[Normal]	Network/resource traces có thể gồm cả dữ liệu mô phỏng.
+467	[Normal]	Thử nghiệm phần cứng thực tế hiện tại còn ngắn.
+468	[Normal]	Mô hình DQN hiện tại sử dụng không gian hành động rời rạc và chưa đánh giá mọi phương pháp RL.
+469	[Normal]	Chưa đánh giá hiệu quả trên nhiều vụ trồng và nhiều loại cây.
+470	[Normal]	6. Conclusion and Future Work
+471	[Normal]	6.1. Conclusion
+472	[Normal]	Đề xuất risk-aware DQN-based orchestration.
+473	[Normal]	Xây dựng MDP với 7 trạng thái và 4 hành động.
+474	[Normal]	Đánh giá bằng trace-driven simulation và baseline comparisons.
+475	[Normal]	Kiểm chứng khả năng triển khai trên Edge hardware.
+476	[Normal]	6.2. Future Work
+477	[Normal]	Multi-node Edge–Cloud orchestration.
+478	[Normal]	Multi-agent reinforcement learning.
+479	[Normal]	Adaptive policy under concept drift.
+480	[Normal]	Long-term agricultural field validation.
+481	[Normal]	Energy-aware orchestration.
+482	[Normal]	Integration with crop-growth and yield assessment.

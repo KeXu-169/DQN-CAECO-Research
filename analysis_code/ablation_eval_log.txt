@@ -1,0 +1,13 @@
+                  reward  reward_sd  calls  failed
+full              1904.0       35.0   28.2     6.0
+without risk      1785.2       17.0   28.0     6.2
+without severity  1816.5       43.3   27.9     5.7
+without network   1404.3      576.6   25.2     3.5
+without cpu       1864.7       60.1   27.6     5.8
+without ram       1819.7       67.3   28.2     6.1
+without cooldown   -11.5       39.1   38.8     7.9
+without consec    1765.5       11.2   30.5     8.8
+rw_fail30         1848.2       59.1   25.8     4.1
+rw_fail5          1859.6       66.7   29.9     7.9
+rw_lat0           1783.3       42.0   28.2     6.1
+rw_lat05          1867.2       67.5   27.4     5.3

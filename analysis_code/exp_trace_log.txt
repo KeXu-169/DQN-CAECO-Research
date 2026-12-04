@@ -1,0 +1,64 @@
+== Trace-driven, tap test: 7 doan 144 buoc x 10 lan = 70 episode (chi so trung binh moi episode)
+                             policy  reward  reward_sd  cloud_calls  duplicate  danger_missed  danger_steps  p0_in_warning
+                   DQN trace seed 0  2423.1     1234.7         38.0       34.7              0           840           48.7
+                   DQN trace seed 1  2409.6     1233.1         38.0       34.7              0           840           48.7
+                   DQN trace seed 2  2419.1     1228.5         38.0       34.7              0           840           48.7
+                   DQN trace seed 3  2413.6     1239.3         38.0       34.7              0           840           48.7
+                   DQN trace seed 4  2407.6     1230.5         38.0       34.7              0           840           48.7
+                   DQN trace seed 5  2413.6     1239.3         38.0       34.7              0           840           48.7
+                   DQN trace seed 6  2413.6     1239.3         38.0       34.7              0           840           48.7
+                   DQN trace seed 7  2407.4     1241.0         38.0       34.7              0           840           48.7
+                   DQN trace seed 8  2413.6     1239.3         38.0       34.7              0           840           48.7
+                   DQN trace seed 9  2423.1     1234.7         38.0       34.7              0           840           48.7
+                     DQN sim seed 0   988.9      338.1         51.2       47.9              0           840           22.8
+                     DQN sim seed 1  1282.6      379.5         48.1       44.9              0           840           28.7
+                     DQN sim seed 2  1239.1      373.3         48.4       45.1              0           840           28.2
+                     DQN sim seed 3   994.1      340.0         51.1       47.9              0           840           22.8
+                     DQN sim seed 4  2424.9     1233.5         38.0       34.7              0           840           48.7
+                     DQN sim seed 5   978.9      335.8         51.3       48.0              0           840           22.6
+                     DQN sim seed 6  1127.6      362.5         49.9       46.6              0           840           25.3
+                     DQN sim seed 7   582.8      215.4         55.1       51.8              0           840           15.0
+                     DQN sim seed 8   537.6      230.4         55.0       51.7              0           840           15.2
+                     DQN sim seed 9   759.6      274.0         48.0       44.7              0           840           29.0
+           DQN-CAECO (thesis model)  1619.2      561.6         45.1       41.8              0           840           34.7
+                Rule-based (thesis)  -149.7      434.0         62.7       59.4              0           840            0.0
+Rule + cooldown 10 min + hysteresis  2365.8     1187.8         38.0       34.7              0           840           48.7
+Rule + cooldown 20 min + hysteresis  1283.6      503.1         30.0       11.7              0           840           64.5
+Rule + cooldown 30 min + hysteresis   687.8      227.4         25.6       11.1              0           840           73.2
+             Tuned rule (C10 K3 H1)  2374.8     1185.8         38.0       34.7              0           840           48.7
+
+DQN trace (10 seed): reward 2414.4 +- 5.7, CI95 [2139.1 2711.3], cloud calls/ep 38.0, danger missed 0
+    model                            baseline      metric     diff    ci_lo    ci_hi  p_wilcoxon
+DQN trace                 Rule-based (thesis)      reward 2564.157 2207.928 2953.131         0.0
+DQN trace                 Rule-based (thesis) cloud_calls  -24.714  -28.314  -21.371         0.0
+DQN trace                 Rule-based (thesis)   duplicate  -24.714  -28.314  -21.371         0.0
+DQN trace Rule + cooldown 10 min + hysteresis      reward   48.657   35.761   61.909         0.0
+DQN trace Rule + cooldown 10 min + hysteresis cloud_calls    0.000    0.000    0.000         1.0
+DQN trace Rule + cooldown 10 min + hysteresis   duplicate    0.000    0.000    0.000         1.0
+DQN trace Rule + cooldown 20 min + hysteresis      reward 1130.871  964.873 1311.733         0.0
+DQN trace Rule + cooldown 20 min + hysteresis cloud_calls    8.000    6.943    9.143         0.0
+DQN trace Rule + cooldown 20 min + hysteresis   duplicate   23.000   19.914   26.357         0.0
+DQN trace Rule + cooldown 30 min + hysteresis      reward 1726.657 1466.888 2008.111         0.0
+DQN trace Rule + cooldown 30 min + hysteresis cloud_calls   12.429   10.771   14.229         0.0
+DQN trace Rule + cooldown 30 min + hysteresis   duplicate   23.571   20.314   27.129         0.0
+DQN trace              Tuned rule (C10 K3 H1)      reward   39.657   26.242   53.513         0.0
+DQN trace              Tuned rule (C10 K3 H1) cloud_calls    0.000    0.000    0.000         1.0
+DQN trace              Tuned rule (C10 K3 H1)   duplicate    0.000    0.000    0.000         1.0
+
+DQN sim (10 seed): reward 1091.6 +- 531.9, CI95 [1014.4 1172.7], cloud calls/ep 49.6, danger missed 0
+  model                            baseline      metric      diff     ci_lo     ci_hi  p_wilcoxon
+DQN sim                 Rule-based (thesis)      reward  1241.334  1102.934  1387.111         0.0
+DQN sim                 Rule-based (thesis) cloud_calls   -13.101   -14.713   -11.584         0.0
+DQN sim                 Rule-based (thesis)   duplicate   -13.101   -14.713   -11.584         0.0
+DQN sim Rule + cooldown 10 min + hysteresis      reward -1274.166 -1510.187 -1056.061         0.0
+DQN sim Rule + cooldown 10 min + hysteresis cloud_calls    11.613     9.673    13.713         0.0
+DQN sim Rule + cooldown 10 min + hysteresis   duplicate    11.613     9.673    13.713         0.0
+DQN sim Rule + cooldown 20 min + hysteresis      reward  -191.952  -265.393  -119.795         0.0
+DQN sim Rule + cooldown 20 min + hysteresis cloud_calls    19.613    16.638    22.836         0.0
+DQN sim Rule + cooldown 20 min + hysteresis   duplicate    34.613    29.599    40.029         0.0
+DQN sim Rule + cooldown 30 min + hysteresis      reward   403.834   347.449   460.119         0.0
+DQN sim Rule + cooldown 30 min + hysteresis cloud_calls    24.041    20.450    27.927         0.0
+DQN sim Rule + cooldown 30 min + hysteresis   duplicate    35.184    29.978    40.799         0.0
+DQN sim              Tuned rule (C10 K3 H1)      reward -1283.166 -1519.202 -1065.261         0.0
+DQN sim              Tuned rule (C10 K3 H1) cloud_calls    11.613     9.673    13.713         0.0
+DQN sim              Tuned rule (C10 K3 H1)   duplicate    11.613     9.673    13.713         0.0

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a0" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L16,8 L0,16 Z" fill="#3a3f4b"/></marker><marker id="a1" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L16,8 L0,16 Z" fill="#3B78B5"/></marker><marker id="a2" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L16,8 L0,16 Z" fill="#3D9A50"/></marker><marker id="a3" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L16,8 L0,16 Z" fill="#D58A20"/></marker><marker id="a4" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L16,8 L0,16 Z" fill="#7E57B4"/></marker><marker id="a5" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L16,8 L0,16 Z" fill="#C0444A"/></marker></defs>
+<rect width="1600" height="820" fill="#fff"/>
+<rect x="10" y="10" width="430" height="590" rx="18" fill="#F7F9FB" stroke="#3D9A50" stroke-width="3"/>
+<path d="M10,68 V28 a18,18 0 0 1 18,-18 H422 a18,18 0 0 1 18,18 V68 Z" fill="#3D9A50"/>
+<text x="34" y="47.64" font-size="24" font-weight="bold" fill="#fff">INPUTS (every 10 min)</text>
+<rect x="32" y="88" width="386" height="165" rx="12" fill="#fff" stroke="#3D9A50" stroke-width="3"/>
+<text x="225.0" y="122" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2330">GRU Classifier (Edge)</text>
+<text x="225.0" y="154" text-anchor="middle" font-size="17" fill="#4a5260">15 samples × 11 features</text>
+<text x="225.0" y="181" text-anchor="middle" font-size="17" fill="#4a5260">→ Normal / Warning / Danger</text>
+<text x="225.0" y="208" text-anchor="middle" font-size="17" fill="#4a5260">→ risk + severity</text>
+<rect x="32" y="272" width="386" height="130" rx="12" fill="#fff" stroke="#5a6370" stroke-width="3"/>
+<text x="225.0" y="306" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2330">Edge status</text>
+<text x="225.0" y="338" text-anchor="middle" font-size="17" fill="#4a5260">network · CPU · RAM</text>
+<rect x="32" y="421" width="386" height="155" rx="12" fill="#fff" stroke="#D58A20" stroke-width="3"/>
+<text x="225.0" y="455" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2330">Cloud-call history</text>
+<text x="225.0" y="487" text-anchor="middle" font-size="17" fill="#4a5260">minutes since last Cloud call</text>
+<text x="225.0" y="514" text-anchor="middle" font-size="17" fill="#4a5260">consecutive warning cycles</text>
+<rect x="505" y="150" width="520" height="330" rx="18" fill="#FFF6E8" stroke="#D58A20" stroke-width="3.5"/>
+<text x="765" y="212" text-anchor="middle" font-size="40" font-weight="bold" fill="#1c2330">DQN-CAECO</text>
+<text x="765" y="250" text-anchor="middle" font-size="18" fill="#5a6370">7-dimensional state → MLP 128×128 → 4 Q-values</text>
+<rect x="545" y="280" width="80" height="38" rx="9" fill="#3D9A50"/>
+<text x="585" y="307" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">P0</text>
+<text x="645" y="306" text-anchor="start" font-size="19" fill="#2b313b">Edge only</text>
+<rect x="545" y="328" width="80" height="38" rx="9" fill="#E0A526"/>
+<text x="585" y="355" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">P1</text>
+<text x="645" y="354" text-anchor="start" font-size="19" fill="#2b313b">forecast</text>
+<rect x="545" y="376" width="80" height="38" rx="9" fill="#D58A20"/>
+<text x="585" y="403" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">P2</text>
+<text x="645" y="402" text-anchor="start" font-size="19" fill="#2b313b">forecast + Agent</text>
+<rect x="545" y="424" width="80" height="38" rx="9" fill="#C0444A"/>
+<text x="585" y="451" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">P3</text>
+<text x="645" y="450" text-anchor="start" font-size="19" fill="#2b313b">emergency</text>
+<text x="895" y="330" text-anchor="middle" font-size="17" fill="#5a6370">picks the</text>
+<text x="895" y="354" text-anchor="middle" font-size="17" fill="#5a6370">highest Q</text>
+<path d="M418,170 L503,315" fill="none" stroke="#3D9A50" stroke-width="3.5" marker-end="url(#a2)"/>
+<path d="M418,337 L503,315" fill="none" stroke="#5a6370" stroke-width="3.5" marker-end="url(#a0)"/>
+<path d="M418,498 L503,315" fill="none" stroke="#D58A20" stroke-width="3.5" marker-end="url(#a3)"/>
+<rect x="1100" y="10" width="490" height="590" rx="18" fill="#F7F9FB" stroke="#7E57B4" stroke-width="3"/>
+<path d="M1100,68 V28 a18,18 0 0 1 18,-18 H1572 a18,18 0 0 1 18,18 V68 Z" fill="#7E57B4"/>
+<text x="1124" y="47.64" font-size="24" font-weight="bold" fill="#fff">CLOUD (local server)</text>
+<rect x="1122" y="88" width="446" height="148" rx="12" fill="#fff" stroke="#7E57B4" stroke-width="3"/>
+<rect x="1134" y="100" width="104" height="32" rx="16" fill="#D58A20"/>
+<text x="1186.0" y="123" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">P1 · P2</text>
+<text x="1345" y="168" text-anchor="middle" font-size="24" font-weight="bold" fill="#1c2330">LSTM Forecaster</text>
+<text x="1345" y="203" text-anchor="middle" font-size="18" fill="#4a5260">4 variables ~60 min ahead</text>
+<rect x="1122" y="258" width="446" height="148" rx="12" fill="#fff" stroke="#7E57B4" stroke-width="3"/>
+<rect x="1134" y="270" width="60" height="32" rx="16" fill="#D58A20"/>
+<text x="1164.0" y="293" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">P2</text>
+<text x="1345" y="338" text-anchor="middle" font-size="24" font-weight="bold" fill="#1c2330">AI Agent + RAG</text>
+<text x="1345" y="373" text-anchor="middle" font-size="18" fill="#4a5260">explanation + recommendations</text>
+<rect x="1122" y="428" width="446" height="148" rx="12" fill="#fff" stroke="#7E57B4" stroke-width="3" stroke-dasharray="10,6"/>
+<rect x="1134" y="440" width="70" height="32" rx="16" fill="#3B78B5"/>
+<text x="1169.0" y="463" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">App</text>
+<text x="1345" y="508" text-anchor="middle" font-size="24" font-weight="bold" fill="#1c2330">Chatbot + RAG</text>
+<text x="1345" y="543" text-anchor="middle" font-size="18" fill="#4a5260">agricultural Q&amp;A (separate)</text>
+<path d="M1025,250 L1120,165" fill="none" stroke="#D58A20" stroke-width="4" marker-end="url(#a3)"/>
+<text x="1060" y="195" text-anchor="middle" font-size="18" font-weight="bold" fill="#D58A20">P1</text>
+<path d="M1025,300 L1120,330" fill="none" stroke="#D58A20" stroke-width="4" marker-end="url(#a3)"/>
+<text x="1066" y="300" text-anchor="middle" font-size="18" font-weight="bold" fill="#D58A20">P2</text>
+<rect x="505" y="510" width="520" height="90" rx="12" fill="#FBEAEA" stroke="#C0444A" stroke-width="3"/>
+<text x="765" y="543" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2330">P3 at the Edge → Safety Rules → Actuators</text>
+<text x="765" y="568" text-anchor="middle" font-size="16.5" fill="#4a5260">canopy · pump · buzzer, no waiting for the LLM</text>
+<text x="765" y="590" text-anchor="middle" font-size="16.5" fill="#4a5260">every control command (also manual) is checked first</text>
+<path d="M765,480 L765,508" fill="none" stroke="#C0444A" stroke-width="3.5" marker-end="url(#a5)"/>
+<rect x="10" y="625" width="1580" height="185" rx="16" fill="#F4F6F8" stroke="#9aa3ad" stroke-width="2"/>
+<text x="40" y="668" text-anchor="start" font-size="22" font-weight="bold" fill="#1c2330">LEARNED FROM REWARDS (simulation, 300000 steps)</text>
+<text x="40" y="725" text-anchor="start" font-size="28" font-weight="bold" fill="#3D9A50">✓</text>
+<text x="74" y="723" text-anchor="start" font-size="18.5" fill="#2b313b">Danger → choose P3: reward</text>
+<text x="470" y="725" text-anchor="start" font-size="28" font-weight="bold" fill="#C0444A">✗</text>
+<text x="504" y="723" text-anchor="start" font-size="18.5" fill="#2b313b">Missed Danger: −100 (heavy penalty)</text>
+<text x="930" y="725" text-anchor="start" font-size="28" font-weight="bold" fill="#C0444A">✗</text>
+<text x="964" y="723" text-anchor="start" font-size="18.5" fill="#2b313b">Cloud call right after a call, or when Normal: penalty</text>
+<text x="800" y="785" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2330">→ DQN learns when the Cloud is not needed yet; Danger is always handled at the Edge</text>
+</svg>
