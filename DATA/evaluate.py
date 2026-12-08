@@ -27,16 +27,16 @@ plt.rcParams.update({'font.size': 9, 'axes.edgecolor': '#cfcfcf', 'xtick.color':
                      'axes.spines.top': False, 'axes.spines.right': False})
 fig, ax = plt.subplots(3, 4, figsize=(13, 8)); ax = ax.ravel()
 for i, c in enumerate(C):
-    for d, col, lab in [(r, B, 'Thật 06–11/07 (vùng hiệu chỉnh)'), (s, O, 'Tổng hợp 01–30/06')]:
+    for d, col, lab in [(r, B, 'Real 06–11/07 (calibration window)'), (s, O, 'Synthetic 01–30/06')]:
         g = d.groupby('Hour')[c]; mu = g.mean()
         ax[i].fill_between(mu.index, g.quantile(.1), g.quantile(.9), color=col, alpha=.12, lw=0)
         ax[i].plot(mu.index, mu, color=col, lw=2, label=lab)
     ax[i].set_title(c, color=INK, loc='left'); ax[i].set_xticks([0, 6, 12, 18, 23]); ax[i].grid(axis='y', color='#eeeeee')
 ax[-1].axis('off'); h, l = ax[0].get_legend_handles_labels(); ax[-1].legend(h, l, loc='center', frameon=False, fontsize=10)
-fig.suptitle('Chu kỳ ngày: trung bình theo giờ (dải mờ = phân vị 10–90%). Tập test 12–31/07 không dùng.', x=.01, ha='left', color=INK)
+fig.suptitle('Daily cycle: hourly mean (shaded band = 10–90th percentile). Test set 12–31/07 not used.', x=.01, ha='left', color=INK)
 fig.tight_layout(); fig.savefig(f'{out}/so_sanh_chu_ky_ngay.png', dpi=140)
 fig, ax = plt.subplots(6, 1, figsize=(13, 11), sharex=True)
 for a, c in zip(ax, ['Battery(V)', 'Light(lux)', 'AirTemp(C)', 'SoilHumidity(%)', 'pH', 'EC(uS/cm)']):
     a.plot(s.Timestamp, s[c], '.', ms=1, color=O); a.set_ylabel(c); a.grid(axis='y', color='#eeeeee')
-ax[0].set_title('Tháng 6 tổng hợp — chuỗi thời gian (khoảng trống = node tắt)', loc='left', color=INK)
+ax[0].set_title('Synthetic June — time series (gaps = node off)', loc='left', color=INK)
 fig.tight_layout(); fig.savefig(f'{out}/chuoi_thoi_gian_thang_6.png', dpi=130)
